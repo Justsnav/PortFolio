@@ -24,8 +24,11 @@ export function HeroSection({ onViewProjects, onOpenContact }: HeroSectionProps)
           <Code2 size={22} />
           <span>building at the intersection of logic & imagination</span>
         </div>
-        <div className="orb orb-one" />
-        <div className="orb orb-two" />
+        <p className="banner-quote">
+          {profile.bannerText.map((line) => (
+            <span key={line}>{line}</span>
+          ))}
+        </p>
         <div className="code-lines">
           const ideas = <b>build()</b>
         </div>

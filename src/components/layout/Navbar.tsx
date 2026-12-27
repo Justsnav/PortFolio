@@ -61,7 +61,8 @@ export function Navbar({ dark, onToggleTheme, onOpenContact, onScrollTo }: Navba
         </button>
         <button
           className="mobile-menu"
-          aria-label="Menu"
+          aria-label={mobileOpen ? "Close menu" : "Open menu"}
+          aria-expanded={mobileOpen}
           onClick={() => setMobileOpen(!mobileOpen)}
         >
           {mobileOpen ? <X /> : <Menu />}

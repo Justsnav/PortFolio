@@ -32,7 +32,12 @@ export const profile = {
   // Assets (located in the /public folder)
   resumeUrl: "/Abhinav_KS_Resume.pdf",
   avatarUrl: "/profile.jpg",          // Your circular profile picture
-  bannerUrl: "/newBackground.png",     // Hero section background image
+  bannerUrl: "/banner.webp",          // Hero section background image
+  // Line shown on the banner (each item starts on a new line)
+  bannerText: [
+    "Until I get what I want, I will not give up!",
+    "Well, not giving up is my only weapon!",
+  ],
 };
 
 // -----------------------------------------------------------------------------
@@ -42,6 +47,10 @@ export const profile = {
 // - github: Your GitHub repo link (e.g. "https://github.com/Justsnav/repo-name")
 // - demo: Your live deployed link (e.g. "https://myproject.vercel.app") - leave "" if none
 // - accent: Card theme color: "violet" | "blue" | "green" | "orange"
+// - image: Screenshot in the public folder (e.g. "/projects/kalasetu.webp") - optional
+// - flow: Short steps drawn on the card when there is no image - optional
+//
+// ORDER = IMPORTANCE: the first project gets the large featured card.
 // -----------------------------------------------------------------------------
 export interface Project {
   name: string;
@@ -50,9 +59,66 @@ export interface Project {
   accent: "violet" | "blue" | "green" | "orange";
   github?: string; // GitHub repository URL (leave "" or omit if not available)
   demo?: string;   // Live demo URL (leave "" or omit if not available)
+  image?: string;  // Screenshot path inside /public
+  flow?: string[]; // Steps shown on the card when there is no image
 }
 
 export const projects: Project[] = [
+  {
+    name: "KalaSetu",
+    description:
+      "A digital platform built to connect artisans directly with potential buyers and help preserve traditional craftsmanship. Combines product discovery and artisan-focused tools with an AI-powered chatbot, digital bookkeeping, and learning resources to support artisans in managing and growing their businesses.",
+    tags: [
+      "React",
+      "TypeScript",
+      "Tailwind CSS",
+      "NodeJS",
+      "Express",
+      "MongoDB",
+    ],
+    accent: "orange",
+    github: "https://github.com/Justsnav/KalaSetu",
+    demo: "https://kala-setu-rho.vercel.app/",
+    image: "/projects/kalasetu.webp",
+  },
+  {
+    name: "AarogyaAI",
+    description:
+      "A pharmacogenomics platform that checks medicines against a patient's genes. It reads genomic (VCF) reports, flags risky drug and gene combinations using CPIC guidelines, and gives patients, doctors, and admins their own dashboards.",
+    tags: [
+      "React",
+      "Tailwind CSS",
+      "Node.js",
+      "Express",
+      "MongoDB",
+      "Gemini API",
+    ],
+    accent: "blue",
+    github: "https://github.com/Justsnav/AarogyaAI",
+    demo: "",
+    image: "/projects/aarogya-ai.webp",
+  },
+  {
+    name: "Email Scheduler",
+    description:
+      "An email scheduling backend in TypeScript where users schedule emails for a future time, and a queue-backed worker (BullMQ, Redis, PostgreSQL) sends them reliably with automatic retries, rate limiting, and a full delivery history.",
+    tags: [
+      "TypeScript",
+      "Node.js",
+      "Express",
+      "PostgreSQL",
+      "Prisma",
+      "Redis",
+      "BullMQ",
+      "ioredis",
+      "Nodemailer",
+      "Zod",
+      "Docker Compose",
+    ],
+    accent: "green",
+    github: "https://github.com/Justsnav/Email-Scheduler",
+    image: "/projects/email-scheduler.webp",
+  },
   {
     name: "Prompt Optimizer",
     description:
@@ -66,8 +132,9 @@ export const projects: Project[] = [
       "js-tiktoken",
     ],
     accent: "violet",
-    github: "https://github.com/Justsnav", // 👈 Add your repo link here
-    demo: "",                              // 👈 Add your live demo link here
+    github: "", // 👈 No public repo found yet: add the link here once it is on GitHub
+    demo: "",
+    image: "/projects/prompt-optimizer.webp",
   },
   {
     name: "Task Manager",
@@ -81,8 +148,9 @@ export const projects: Project[] = [
       "REST API",
     ],
     accent: "blue",
-    github: "https://github.com/Justsnav", // 👈 Add your repo link here
-    demo: "",                              // 👈 Add your live demo link here
+    github: "https://github.com/Justsnav/Task-Manager",
+    demo: "",
+    image: "/projects/task-manager.webp",
   },
   {
     name: "Expense Tracker",
@@ -95,24 +163,9 @@ export const projects: Project[] = [
       "Data Visualization",
     ],
     accent: "green",
-    github: "https://github.com/Justsnav", // 👈 Add your repo link here
-    demo: "",                              // 👈 Add your live demo link here
-  },
-  {
-    name: "KalaSetu",
-    description:
-      "A digital platform built to connect artisans directly with potential buyers and help preserve traditional craftsmanship. Combines product discovery and artisan-focused tools with an AI-powered chatbot, digital bookkeeping, and learning resources to support artisans in managing and growing their businesses.",
-    tags: [
-      "React",
-      "TypeScript",
-      "Tailwind CSS",
-      "Firebase",
-      "React Query",
-      "AI Integration",
-    ],
-    accent: "orange",
-    github: "https://github.com/Justsnav", // 👈 Add your repo link here
-    demo: "",                              // 👈 Add your live demo link here
+    github: "https://github.com/Justsnav/Expense-Tracker",
+    demo: "https://expense-tracker-kappa-liard-47.vercel.app",
+    image: "/projects/expense-tracker.webp",
   },
 ];
 
@@ -156,13 +209,19 @@ export const tech = [
 ] as const;
 
 // -----------------------------------------------------------------------------
-// 5. INSPIRATIONAL QUOTES
+// 5. BHAGAVAD GITA QUOTES (one is shown each day)
 // -----------------------------------------------------------------------------
-// Format: [Quote text, Author]
+// Format: [Quote text, Chapter and verse]
 // -----------------------------------------------------------------------------
 export const quotes = [
-  ["The secret of getting ahead is getting started.", "Mark Twain"],
-  ["Simplicity is the soul of efficiency.", "Austin Freeman"],
-  ["Great things are done by a series of small things brought together.", "Vincent van Gogh"],
-  ["The only way to learn a new programming language is by writing programs in it.", "Dennis Ritchie"],
+  ["You have a right to your actions, but never to the fruits of your actions.", "Bhagavad Gita 2.47"],
+  ["Let go of attachment and stay even in success and failure. That evenness of mind is yoga.", "Bhagavad Gita 2.48"],
+  ["Yoga is skill in action.", "Bhagavad Gita 2.50"],
+  ["Heat and cold, pleasure and pain come and go. They do not last, so learn to endure them.", "Bhagavad Gita 2.14"],
+  ["On this path no effort is ever lost. Even a little of it protects you from great fear.", "Bhagavad Gita 2.40"],
+  ["Do the work that is yours to do, for action is better than inaction.", "Bhagavad Gita 3.8"],
+  ["It is better to follow your own path imperfectly than to follow another’s path well.", "Bhagavad Gita 3.35"],
+  ["Nothing in this world purifies like knowledge.", "Bhagavad Gita 4.38"],
+  ["Lift yourself up by your own self, and do not let yourself sink. You are your own friend, and your own enemy.", "Bhagavad Gita 6.5"],
+  ["The mind is restless and hard to control, but it can be mastered through practice and detachment.", "Bhagavad Gita 6.35"],
 ];
